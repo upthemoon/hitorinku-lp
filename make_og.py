@@ -35,7 +35,7 @@ def find_font(size):
     return ImageFont.load_default()
 
 f_brand = find_font(36)
-f_title = find_font(72)
+f_title = find_font(66)
 f_sub = find_font(32)
 f_meta = find_font(26)
 
@@ -43,7 +43,7 @@ f_meta = find_font(26)
 LEFT_X = 60
 # 実アプリアイコンを左上に配置
 try:
-    icon = Image.open("/Users/sherlockholmes/hitorinku-lp/icon-256.png").convert("RGBA")
+    icon = Image.open("icon-256.png").convert("RGBA")
     icon = icon.resize((90, 90), Image.LANCZOS)
     # 角丸マスク
     mask = Image.new("L", (90, 90), 0)
@@ -55,19 +55,19 @@ except Exception as e:
 draw.text((LEFT_X + 110, 80), "Hitorinku", fill=WHITE, font=f_brand)
 
 # タイトル
-draw.text((LEFT_X, 200), "現場の数字、", fill=WHITE, font=f_title)
-draw.text((LEFT_X, 290), "見える化。", fill=ORANGE, font=f_title)
+draw.text((LEFT_X, 200), "現場の出勤と人工が、", fill=WHITE, font=f_title)
+draw.text((LEFT_X, 290), "親方の手元で終わる。", fill=ORANGE, font=f_title)
 
 # サブ
 draw.text((LEFT_X, 410), "工務店向け 出勤・人工管理アプリ", fill=SUB, font=f_sub)
 draw.text((LEFT_X, 460), "月¥1,500 / 社員5名まで無料", fill=WHITE, font=f_sub)
 
 # メタ
-draw.text((LEFT_X, 540), "App Storeで入手  •  iPhone・iPad対応", fill=SUB, font=f_meta)
+draw.text((LEFT_X, 540), "iPhone・iPad・Android", fill=SUB, font=f_meta)
 
 # 右側にスクショ重ね
 try:
-    shot = Image.open("/Users/sherlockholmes/hitorinku-lp/screenshots/hitorinku_01_matrix.jpg")
+    shot = Image.open("screenshots/shot-attend.webp")
     # 縦長なのでHに合わせてリサイズ
     target_h = 540
     aspect = shot.width / shot.height
@@ -81,5 +81,5 @@ try:
 except Exception as e:
     print("Screenshot composite failed:", e)
 
-img.save("/Users/sherlockholmes/hitorinku-lp/og.png", "PNG", optimize=True)
+img.save("og.jpg", "JPEG", quality=88, optimize=True)
 print(f"OG image saved: {W}x{H}")

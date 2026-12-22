@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hitorinku（一人工） — 工務店の出勤管理を月¥1,500で</title>
-<meta name="description" content="建設業・工務店向けの出勤・人工管理アプリ。Excel・紙からの卒業を月¥1,500で。社員5名まで無料・iPhone・iPad・Android対応・有給管理・PDF出力対応。">
-<meta property="og:title" content="Hitorinku — 工務店の出勤管理アプリ">
-<meta property="og:description" content="現場の数字、見える化。月¥1,500で出勤・人工・有給・PDFまで。">
+<title>Hitorinku（一人工）｜工務店の出勤と人工の管理アプリ</title>
+<meta name="description" content="建設業・工務店向けの出勤・人工管理アプリ。社員と日付の表をタップすると、人工が自動で足し上がります。有給管理、PDF・CSV出力、現場別の集計まで。社員5名まで無料。iPhone・iPad・Android対応。">
+<link rel="canonical" href="https://hitorinku.upthemoon.co.jp/">
+<meta property="og:title" content="Hitorinku｜工務店の出勤と人工の管理アプリ">
+<meta property="og:description" content="現場の出勤と人工が、親方の手元で終わる。社員5名まで無料。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hitorinku.upthemoon.co.jp/">
 <meta property="og:image" content="https://hitorinku.upthemoon.co.jp/og.jpg">
@@ -18,7 +19,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;500;600;700;900&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5WYBNSQJCK"></script>
@@ -31,1419 +32,433 @@
 
 <style>
   :root {
-    /* 棟梁の現場手帳パレット */
-    --indigo-deep: #1A2B4A;        /* 深紺墨 — 見出し */
-    --indigo: #2B3F66;             /* 紺青 — 強調 */
-    --slate: #4B5C7A;              /* 鋼鉄 — サブ */
-    --alizarin: #B23F38;           /* 朱印 — アクセント・落款 */
-    --alizarin-dark: #8A2E29;
-    --cream: #F4EDDC;              /* 古紙 — 背景 */
-    --cream-warm: #E8DEC4;         /* 麻紙 — セクション分け */
-    --cream-deep: #DCC9A0;         /* 茶系古紙 */
-    --ink: #1A1A1A;                /* 墨 — 本文 */
-    --ink-sub: #5C5C5C;            /* 薄墨 — サブテキスト */
-    --border: #C9BF9F;             /* 罫線 */
-    --blueprint-blue: #1E5C8C;     /* 青写真 */
+    --ground: #F4F6FA;
+    --card: #FFFFFF;
+    --navy: #1E3A5F;
+    --navy-deep: #14283F;
+    --orange: #F5A623;
+    --text: #1F2D3D;
+    --sub: #526277;
+    --line: #D9E0EA;
+    --off: #FAF6F0;
+    --work: #2B63B9;
+    --half: #985A00;
+    --paid: #0A7452;
+    --rest: #5A6B80;
+    --sun: #C62F2F;
+    --num: "Barlow Condensed", "BIZ UDPGothic", sans-serif;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-    font-weight: 400;
-    color: var(--ink);
-    background-color: var(--cream);
-    line-height: 1.85;
-    -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(ellipse at 18% 8%, rgba(255, 248, 224, 0.6) 0%, transparent 55%),
-      radial-gradient(ellipse at 82% 92%, rgba(178, 63, 56, 0.05) 0%, transparent 60%);
-    background-attachment: fixed;
-    min-height: 100vh;
-    position: relative;
-  }
-
-  /* 古紙テクスチャ */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9998;
-    filter: url(#paperNoise);
-    background: rgba(0,0,0,0);
-    opacity: 0.06;
-    mix-blend-mode: multiply;
-  }
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9997;
-    opacity: 0.08;
-    mix-blend-mode: multiply;
-    background-image:
-      radial-gradient(ellipse 320px 200px at 10% 20%, rgba(120, 85, 50, 0.45) 0%, transparent 70%),
-      radial-gradient(ellipse 420px 240px at 78% 30%, rgba(100, 70, 40, 0.35) 0%, transparent 70%),
-      radial-gradient(ellipse 320px 220px at 28% 78%, rgba(140, 95, 55, 0.40) 0%, transparent 68%),
-      radial-gradient(ellipse 380px 200px at 88% 86%, rgba(110, 80, 45, 0.40) 0%, transparent 70%);
-  }
-
-  a { color: var(--indigo); text-decoration: none; transition: opacity 0.2s; }
-  a:hover { opacity: 0.75; }
-  img { max-width: 100%; display: block; }
-
-  /* ヘッダ */
-  header {
-    background: rgba(244, 237, 220, 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 28px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .nav {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .brand {
-    font-family: "Shippori Mincho", "Noto Serif JP", serif;
-    font-weight: 700;
-    font-size: 22px;
-    color: var(--indigo-deep);
-    letter-spacing: 0.04em;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .brand img { width: 32px; height: 32px; border-radius: 6px; }
-  .cta-mini {
-    background: var(--alizarin);
-    color: var(--cream) !important;
-    padding: 9px 18px;
-    border-radius: 4px;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.05em;
-    box-shadow: 0 4px 12px rgba(178, 63, 56, 0.25);
-  }
-  .cta-mini:hover { opacity: 1; background: var(--alizarin-dark); }
-
-  /* HERO */
-  .hero {
-    position: relative;
-    padding: 96px 24px 88px;
-    overflow: hidden;
-    background:
-      radial-gradient(ellipse at top right, rgba(43, 63, 102, 0.07) 0%, transparent 55%),
-      radial-gradient(ellipse at bottom left, rgba(178, 63, 56, 0.06) 0%, transparent 50%),
-      var(--cream);
-  }
-  .hero-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 56px;
-    align-items: center;
-  }
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--alizarin);
-    padding: 6px 0;
-    font-family: "Shippori Mincho", "Noto Serif JP", serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.25em;
-    margin-bottom: 28px;
-    position: relative;
-  }
-  .hero-tag::before, .hero-tag::after {
-    content: "";
-    width: 32px; height: 1px;
-    background: var(--alizarin);
-    opacity: 0.5;
-  }
-  .hero h1 {
-    font-family: "Shippori Mincho", "Noto Serif JP", serif;
-    font-weight: 700;
-    font-size: clamp(34px, 5.5vw, 58px);
-    color: var(--indigo-deep);
-    line-height: 1.35;
-    letter-spacing: 0.02em;
-    margin-bottom: 28px;
-  }
-  .hero h1 .accent {
-    color: var(--alizarin);
-    position: relative;
-    display: inline-block;
-  }
-  .hero h1 .accent::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: -6px;
-    height: 3px;
-    background: var(--alizarin);
-    opacity: 0.35;
-  }
-  .hero p.lead {
-    font-family: "Klee One", "Noto Sans JP", sans-serif;
-    font-size: clamp(15px, 1.6vw, 17px);
-    color: var(--ink-sub);
-    margin-bottom: 36px;
-    max-width: 560px;
-    line-height: 2.1;
-  }
-  .cta-row {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 32px;
-    border-radius: 4px;
-    font-size: 15px;
-    font-weight: 700;
-    transition: all 0.2s;
-    border: none;
-    cursor: pointer;
-    letter-spacing: 0.05em;
-    font-family: "Noto Sans JP", sans-serif;
-  }
-  .btn-primary {
-    background: var(--indigo-deep);
-    color: var(--cream);
-    box-shadow: 0 6px 18px rgba(26, 43, 74, 0.3);
-  }
-  .btn-primary:hover {
-    background: var(--indigo);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(26, 43, 74, 0.35);
-    opacity: 1;
-  }
-  .btn-secondary {
-    background: transparent;
-    color: var(--indigo-deep);
-    border: 1.5px solid var(--indigo-deep);
-  }
-  .btn-secondary:hover { background: var(--indigo-deep); color: var(--cream); opacity: 1; }
-  .hero-meta {
-    font-family: "Klee One", "Noto Sans JP", sans-serif;
-    font-size: 13px;
-    color: var(--ink-sub);
-    letter-spacing: 0.04em;
-  }
-  .hero-meta strong { color: var(--indigo-deep); font-weight: 700; }
-
-  /* HERO 右側: 工務帳プレート */
-  .hero-art {
-    position: relative;
-    min-height: 480px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .blueprint-plate {
-    --bp-cream: #F4EDDC;
-    --bp-cream-warm: #E8DEC4;
-    --bp-border: #C9BF9F;
-    --bp-ink-sub: #5C5C5C;
-    --bp-indigo-deep: #1A2B4A;
-    --bp-alizarin: #B23F38;
-    position: relative;
-    width: 100%;
-    max-width: 460px;
-    aspect-ratio: 4 / 5.2;
-    background-color: var(--bp-cream);
-    border: 1px solid var(--bp-border);
-    border-radius: 2px;
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.7) inset,
-      0 16px 40px -18px rgba(26, 43, 74, 0.32),
-      0 4px 10px -6px rgba(26, 43, 74, 0.18);
-    overflow: hidden;
-    font-family: "Shippori Mincho", "Noto Serif JP", serif;
-    color: var(--bp-indigo-deep);
-    isolation: isolate;
-  }
-  .blueprint-plate::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      radial-gradient(ellipse at 25% 15%, rgba(255, 250, 230, 0.5) 0%, transparent 55%),
-      radial-gradient(ellipse at center, transparent 60%, rgba(100, 70, 40, 0.10) 100%);
-  }
-  /* 図面の方眼線 */
-  .blueprint-plate::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background-image:
-      linear-gradient(rgba(43, 63, 102, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(43, 63, 102, 0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
-    opacity: 0.5;
-  }
-  .bp-body {
-    position: relative;
-    z-index: 1;
-    height: 100%;
-    display: grid;
-    grid-template-rows: 70px 1fr auto;
-  }
-  .bp-top {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 14px 24px 0;
-    border-bottom: 1px solid rgba(26, 43, 74, 0.15);
-  }
-  .bp-plate-no {
-    font-family: "Shippori Mincho", serif;
-    font-size: 11px;
-    letter-spacing: 0.35em;
-    color: var(--bp-ink-sub);
-    text-transform: uppercase;
     margin: 0;
-  }
-  .bp-title-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-  }
-  .bp-title-row .vol {
-    font-family: "Shippori Mincho", serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--bp-indigo-deep);
-    letter-spacing: 0.1em;
-  }
-  .bp-title-row .stamp {
-    width: 28px; height: 28px;
-    border: 1.5px solid var(--bp-alizarin);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--bp-alizarin);
-    font-family: "Shippori Mincho", serif;
-    font-size: 13px;
-    font-weight: 700;
-    transform: rotate(-6deg);
-    opacity: 0.85;
-  }
-  .bp-slot {
-    position: relative;
-    margin: 14px 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 0;
-  }
-  .bp-img {
-    display: block;
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: 100%;
-    object-fit: contain;
-    padding: 18px;
-    box-sizing: border-box;
-    border-radius: 18px;
-    background: var(--bp-indigo-deep);
-    box-shadow: 0 8px 24px rgba(26, 43, 74, 0.25);
-  }
-  .bp-bottom {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 28px 22px;
-    border-top: 1px solid rgba(26, 43, 74, 0.15);
-    background: transparent;
-    color: var(--bp-indigo-deep);
-    text-align: center;
-  }
-  .bp-names .bp-sci {
-    font-family: "Shippori Mincho", serif;
+    background: var(--ground);
+    color: var(--text);
+    font-family: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
     font-size: 16px;
-    font-weight: 600;
-    color: var(--bp-indigo-deep);
-    letter-spacing: 0.06em;
-    margin: 0;
-  }
-  .bp-names .bp-jp {
-    font-family: "Klee One", sans-serif;
-    font-size: 11px;
-    color: var(--bp-ink-sub);
-    letter-spacing: 0.12em;
-    margin: 4px 0 0;
-  }
-  .bp-foot {
-    font-family: "Shippori Mincho", serif;
-    font-style: italic;
-    font-size: 10px;
-    color: var(--bp-ink-sub);
-    letter-spacing: 0.15em;
-    margin: 0;
-    opacity: 0.85;
-  }
-
-  /* 装飾デコ - 釘・ねじ */
-  .nail-deco {
-    position: absolute;
-    width: 24px;
-    height: 24px;
-    color: var(--alizarin);
-    opacity: 0.35;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .nail-deco.n1 { top: 8%; left: 4%; transform: rotate(-12deg); }
-  .nail-deco.n2 { bottom: 14%; right: 6%; transform: rotate(30deg); color: var(--slate); }
-  .nail-deco.n3 { top: 60%; left: 47%; width: 18px; opacity: 0.22; }
-
-  @media (max-width: 880px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 36px; text-align: center; }
-    .hero p.lead { margin-left: auto; margin-right: auto; }
-    .cta-row { justify-content: center; }
-    .hero-tag { margin-left: auto; margin-right: auto; }
-  }
-
-  /* セクション共通 */
-  section { padding: 96px 24px; position: relative; }
-  .container { max-width: 1120px; margin: 0 auto; }
-  .section-eyebrow {
-    font-family: "Shippori Mincho", serif;
-    font-weight: 600;
-    color: var(--alizarin);
-    text-align: center;
-    letter-spacing: 0.5em;
-    text-indent: 0.5em;  /* letter-spacing の末尾余白を打ち消して中央寄せ */
-    font-size: 13px;
-    margin-bottom: 12px;
-  }
-  .section-vol {
-    text-align: center;
-    color: var(--ink-sub);
-    font-family: "Shippori Mincho", serif;
-    font-size: 13px;
-    letter-spacing: 0.35em;
-    text-indent: 0.35em;
-    margin-bottom: 18px;
-  }
-  h2 {
-    font-family: "Shippori Mincho", "Noto Serif JP", serif;
-    font-weight: 700;
-    font-size: clamp(28px, 4vw, 40px);
-    color: var(--indigo-deep);
-    text-align: center;
-    margin-bottom: 16px;
-    letter-spacing: 0.04em;
-    line-height: 1.4;
-  }
-  .section-sub {
-    font-family: "Klee One", "Noto Sans JP", sans-serif;
-    text-align: center;
-    color: var(--ink-sub);
-    margin-bottom: 56px;
-    font-size: 15px;
-    line-height: 1.95;
-  }
-
-  /* セクション間の区切り */
-  .divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    padding: 32px 0;
-    gap: 18px;
-    max-width: 280px;
-    color: var(--slate);
-  }
-  .divider::before, .divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border), transparent);
-  }
-
-  /* Pain points: 現場の野帳メモ */
-  .pain { background: var(--cream-warm); }
-  .pain-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 24px;
-    margin-top: 40px;
-  }
-  .pain-card {
-    background: var(--cream);
-    border-radius: 2px;
-    padding: 32px 28px;
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.7) inset,
-      0 10px 30px -10px rgba(26, 43, 74, 0.12);
-    position: relative;
-    transition: transform 0.25s;
-    border-left: 3px solid var(--alizarin);
-  }
-  .pain-card:hover { transform: translateY(-4px) rotate(-0.4deg); }
-  .pain-card:nth-child(2) { transform: rotate(0.4deg); border-left-color: var(--indigo); }
-  .pain-card:nth-child(2):hover { transform: translateY(-4px) rotate(0.8deg); }
-  .pain-card:nth-child(3) { border-left-color: var(--slate); }
-  .pain-card:nth-child(4) { transform: rotate(-0.3deg); border-left-color: var(--alizarin-dark); }
-  .pain-card:nth-child(4):hover { transform: translateY(-4px) rotate(-0.7deg); }
-  .pain-icon {
-    width: 52px; height: 52px;
-    border-radius: 50%;
-    background: rgba(178, 63, 56, 0.10);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--alizarin);
-    margin-bottom: 18px;
-  }
-  .pain-card:nth-child(2) .pain-icon { background: rgba(43, 63, 102, 0.10); color: var(--indigo); }
-  .pain-card:nth-child(3) .pain-icon { background: rgba(75, 92, 122, 0.10); color: var(--slate); }
-  .pain-card:nth-child(4) .pain-icon { background: rgba(138, 46, 41, 0.10); color: var(--alizarin-dark); }
-  .pain-card h3 {
-    font-family: "Shippori Mincho", serif;
-    color: var(--indigo-deep);
-    margin-bottom: 10px;
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.55;
-  }
-  .pain-card p {
-    font-family: "Klee One", sans-serif;
-    color: var(--ink-sub);
-    font-size: 14px;
     line-height: 1.85;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
   }
+  h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--navy); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
 
-  /* Features: 図面風レイアウト */
-  .features { background: var(--cream); }
-  .feature-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-    margin-bottom: 100px;
-  }
-  .feature-row:last-child { margin-bottom: 0; }
-  .feature-row.reverse { direction: rtl; }
-  .feature-row.reverse > * { direction: ltr; }
-  .feature-num {
-    font-family: "Shippori Mincho", serif;
-    font-size: 14px;
-    color: var(--alizarin);
-    letter-spacing: 0.35em;
-    margin-bottom: 8px;
-    font-weight: 600;
-  }
-  .feature-text h3 {
-    font-family: "Shippori Mincho", "Noto Serif JP", serif;
-    font-size: clamp(22px, 3vw, 28px);
-    color: var(--indigo-deep);
-    margin-bottom: 18px;
+  .top { background: var(--card); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .top nav { display: flex; gap: 24px; font-size: 14px; }
+  .top nav a { text-decoration: none; padding-block: 8px; }
+  .top nav a:hover { text-decoration: underline; }
+
+  /* 冒頭 */
+  .hero { background: var(--navy); color: #fff; padding-block: 56px 0; }
+  .hero h1 {
+    font-size: clamp(30px, 6.4vw, 60px);
+    line-height: 1.32;
     font-weight: 700;
-    line-height: 1.45;
-    letter-spacing: 0.03em;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    max-width: 15em;
   }
-  .feature-text p {
-    font-family: "Klee One", sans-serif;
-    color: var(--ink-sub);
-    margin-bottom: 22px;
-    line-height: 2.05;
+  .hero .lead { margin-top: 20px; max-width: 34em; color: #DCE5F0; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .store {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 52px; padding: 10px 24px; border-radius: 8px;
+    background: #fff; color: var(--navy); font-weight: 700; text-decoration: none;
   }
-  .feature-text ul { list-style: none; padding: 0; }
-  .feature-text li {
-    padding: 8px 0 8px 32px;
-    position: relative;
-    color: var(--ink);
-    font-size: 14.5px;
-    line-height: 1.85;
-  }
-  .feature-text li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 16px;
-    width: 18px;
-    height: 1px;
-    background: var(--alizarin);
-  }
-  .feature-text li::after {
-    content: "";
-    position: absolute;
-    left: 14px;
-    top: 12px;
-    width: 8px;
-    height: 8px;
-    background: var(--alizarin);
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px var(--cream);
-  }
+  .store:hover { background: #E8EEF6; }
+  .note { margin-top: 14px; font-size: 14px; color: #C6D3E2; }
 
-  .feature-img-wrap {
-    position: relative;
-    max-width: 280px;
-    margin: 0 auto;
-    padding: 18px;
-    background: var(--cream-warm);
-    border-radius: 2px;
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.6) inset,
-      0 28px 56px -20px rgba(26, 43, 74, 0.25);
+  /* 触れる出勤表 */
+  .sheet {
+    margin-top: 48px; background: var(--card); color: var(--text);
+    border-radius: 14px 14px 0 0; border: 1px solid var(--line); border-bottom: 0;
+    padding: 20px 20px 24px;
   }
-  .feature-img-wrap::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 2px;
-    border: 1px dashed rgba(43, 63, 102, 0.3);
-    pointer-events: none;
+  .sheet-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .sheet-head p { font-size: 14px; color: var(--sub); line-height: 1.6; }
+  .sheet-head strong { display: block; font-size: 17px; color: var(--navy); }
+  .total { text-align: right; flex: none; line-height: 1; }
+  .total span { display: block; font-size: 13px; color: var(--sub); margin-bottom: 6px; }
+  .total output { font-family: var(--num); font-weight: 700; font-size: clamp(44px, 9vw, 72px); color: var(--navy); font-variant-numeric: tabular-nums; border-bottom: 6px solid var(--orange); padding-inline: 4px; }
+  .brushes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 18px 14px; border: 0; padding: 0; min-width: 0; }
+  .brushes label { position: relative; }
+  .brushes input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .brushes label span {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 44px;
+    border: 2px solid var(--line); border-radius: 8px; font-weight: 700; font-size: 17px; color: var(--c);
   }
-  .feature-img-wrap img {
-    width: 100%;
-    border-radius: 28px;
-    display: block;
-    box-shadow: 0 10px 30px rgba(26, 43, 74, 0.25);
-    background: var(--indigo-deep);
+  .brushes input:checked + span { background: var(--c); border-color: var(--c); color: #fff; }
+  .brushes input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .all {
+    min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 2px solid var(--navy); background: #fff;
+    color: var(--navy); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; margin-left: auto;
   }
-  .feature-caption {
-    font-family: "Shippori Mincho", serif;
-    color: var(--ink-sub);
-    font-size: 11.5px;
-    text-align: center;
-    margin-top: 12px;
-    letter-spacing: 0.2em;
+  .all:hover { background: var(--ground); }
+  .grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .grid th, .grid td { border: 1px solid var(--line); padding: 0; text-align: center; height: 46px; }
+  .grid thead th { font-size: 15px; line-height: 1.2; font-weight: 700; height: 48px; }
+  .grid thead small { display: block; font-size: 12px; font-weight: 400; color: var(--sub); }
+  .grid th[scope="row"] { font-size: 15px; font-weight: 700; }
+  .grid col.name { width: 16%; }
+  .grid col.sum { width: 13%; }
+  .grid .off { background: var(--off); }
+  .grid .sat { color: var(--work); }
+  .grid .sun { color: var(--sun); }
+  .grid .today { box-shadow: inset 0 0 0 2px var(--orange); }
+  .grid td button {
+    width: 100%; height: 46px; border: 0; background: transparent; font: inherit; font-weight: 700; font-size: 18px;
+    color: var(--c, #94A3B8); cursor: pointer; padding: 0; touch-action: manipulation;
   }
-  @media (max-width: 880px) {
-    .feature-row { grid-template-columns: 1fr; gap: 40px; margin-bottom: 60px; }
-    .feature-row.reverse { direction: ltr; }
-  }
+  .grid td button:hover { background: rgba(30, 58, 95, .07); }
+  [data-s="出"] { --c: var(--work); }
+  [data-s="半"] { --c: var(--half); }
+  [data-s="有"] { --c: var(--paid); }
+  [data-s="休"] { --c: var(--rest); }
+  .grid .sum-cell { font-family: var(--num); font-weight: 700; font-size: 22px; background: var(--ground); color: var(--navy); font-variant-numeric: tabular-nums; }
+  .sheet .rule { margin-top: 14px; font-size: 14px; color: var(--sub); }
 
-  /* Pricing */
-  .pricing {
-    background:
-      radial-gradient(ellipse at top, rgba(43, 63, 102, 0.06) 0%, transparent 50%),
-      var(--cream-warm);
-  }
-  .price-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 28px;
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-  .price-card {
-    background: var(--cream);
-    border-radius: 2px;
-    padding: 44px 32px;
-    text-align: center;
-    position: relative;
-    box-shadow: 0 18px 44px -18px rgba(26, 43, 74, 0.18);
-    border-top: 4px solid var(--slate);
-  }
-  .price-card.recommended {
-    border-top: 4px solid var(--alizarin);
-    transform: translateY(-12px);
-    box-shadow: 0 28px 50px -16px rgba(178, 63, 56, 0.20);
-  }
-  .price-badge {
-    position: absolute;
-    top: -16px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--alizarin);
-    color: var(--cream);
-    padding: 6px 22px;
-    border-radius: 100px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    font-family: "Shippori Mincho", serif;
-    box-shadow: 0 6px 14px rgba(178, 63, 56, 0.3);
-  }
-  .price-name {
-    font-family: "Shippori Mincho", serif;
-    color: var(--ink-sub);
-    font-size: 15px;
-    margin-bottom: 8px;
-    letter-spacing: 0.18em;
-  }
-  .price-amount {
-    font-family: "Shippori Mincho", serif;
-    font-size: 48px;
-    font-weight: 700;
-    color: var(--indigo-deep);
-    margin: 12px 0 6px;
-    letter-spacing: 0.02em;
-  }
-  .price-period { color: var(--ink-sub); font-size: 13px; font-family: "Klee One", sans-serif; }
-  .price-list {
-    list-style: none;
-    padding: 0;
-    margin-top: 28px;
-    text-align: left;
-    border-top: 1px solid var(--border);
-    padding-top: 20px;
-  }
-  .price-list li {
-    padding: 7px 0 7px 26px;
-    position: relative;
-    font-size: 14px;
-    line-height: 1.7;
-    font-family: "Klee One", sans-serif;
-  }
-  .price-list li::before {
-    content: "✓";
-    color: var(--alizarin);
-    position: absolute;
-    left: 0;
-    top: 7px;
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .price-list li strong { color: var(--indigo-deep); font-weight: 700; }
+  /* 使い方: 左の軸は「いつ使うか」 */
+  .use { background: var(--card); padding-block: 24px 64px; }
+  .step { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 260px; gap: 24px 40px; padding-block: 56px; border-top: 1px solid var(--line); align-items: start; }
+  .step:first-child { border-top: 0; }
+  .when { font-weight: 700; font-size: 17px; color: var(--navy); border-top: 6px solid var(--orange); padding-top: 10px; }
+  .step h2 { font-size: clamp(23px, 3.4vw, 34px); line-height: 1.45; font-weight: 700; color: var(--navy); text-wrap: balance; }
+  .step p { margin-top: 16px; max-width: 34em; }
+  .step ul { margin-top: 18px; max-width: 34em; }
+  .step li { border-top: 1px solid var(--line); padding-block: 10px; }
+  .step figure img { width: 100%; border-radius: 22px; border: 1px solid var(--line); }
+  .step figcaption { margin-top: 10px; font-size: 13px; color: var(--sub); line-height: 1.6; }
 
-  /* BOOTH 商品案内 */
-  .booth-section {
-    background: linear-gradient(135deg, var(--cream) 0%, var(--cream-warm) 100%);
-    padding: 64px 24px;
-  }
-  .booth-card {
-    background: var(--cream);
-    border: 1.5px solid var(--alizarin);
-    border-radius: 2px;
-    padding: 36px 32px;
-    max-width: 880px;
-    margin: 0 auto;
-    box-shadow: 0 10px 40px rgba(178, 63, 56, 0.10);
-    position: relative;
-  }
-  .booth-card::before {
-    content: "限定";
-    position: absolute;
-    top: -14px;
-    right: 32px;
-    background: var(--alizarin);
-    color: var(--cream);
-    padding: 5px 16px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    font-family: "Shippori Mincho", serif;
-    border-radius: 2px;
-  }
-  .booth-card h3 {
-    font-family: "Shippori Mincho", serif;
-    font-size: clamp(20px, 3vw, 26px);
-    color: var(--indigo-deep);
-    margin-bottom: 14px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
-  .booth-card p {
-    font-family: "Klee One", sans-serif;
-    color: var(--ink-sub);
-    margin-bottom: 16px;
-    line-height: 1.95;
-  }
-  .booth-card strong { color: var(--indigo-deep); font-weight: 700; }
-  .booth-card .price-tag {
-    font-family: "Klee One", sans-serif;
-    font-size: 13px;
-    color: var(--ink-sub);
-    margin-left: 12px;
-  }
+  .block { padding-block: 72px; }
+  .block > .wrap > h2 { font-size: clamp(24px, 3.6vw, 36px); line-height: 1.4; color: var(--navy); }
 
-  /* FAQ */
-  .faq-section { background: var(--cream); }
-  .faq { max-width: 800px; margin: 0 auto; }
-  details {
-    background: var(--cream-warm);
-    border-radius: 2px;
-    padding: 22px 26px;
-    margin-bottom: 14px;
-    cursor: pointer;
-    box-shadow: 0 4px 14px -6px rgba(26, 43, 74, 0.08);
-    transition: box-shadow 0.2s;
-    border-left: 2px solid var(--border);
-  }
-  details[open] {
-    box-shadow: 0 10px 24px -10px rgba(26, 43, 74, 0.15);
-    border-left-color: var(--alizarin);
-  }
-  summary {
-    font-family: "Shippori Mincho", serif;
-    font-weight: 600;
-    color: var(--indigo-deep);
-    font-size: 15.5px;
-    list-style: none;
-    position: relative;
-    padding-right: 34px;
-    line-height: 1.6;
-    letter-spacing: 0.02em;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::after {
-    content: "+";
-    position: absolute;
-    right: 0;
-    top: -2px;
-    color: var(--alizarin);
-    font-size: 24px;
-    font-weight: 300;
-  }
-  details[open] summary::after { content: "−"; }
-  details > p {
-    font-family: "Klee One", sans-serif;
-    margin-top: 14px;
-    color: var(--ink-sub);
-    font-size: 14px;
-    line-height: 2.05;
-    padding-top: 14px;
-    border-top: 1px dashed var(--border);
-  }
+  /* 料金 */
+  .price { width: 100%; border-collapse: collapse; margin-top: 28px; background: var(--card); }
+  .price th, .price td { border: 1px solid var(--line); padding: 16px; text-align: left; vertical-align: top; }
+  .price thead th { background: var(--navy); color: #fff; font-size: 16px; border-color: var(--navy); }
+  .price tbody th { font-weight: 400; color: var(--sub); font-size: 14px; width: 24%; }
+  .yen { font-family: var(--num); font-weight: 700; font-size: 34px; line-height: 1.1; color: var(--navy); }
+  .yen small { font-family: "BIZ UDPGothic", sans-serif; font-size: 14px; font-weight: 400; color: var(--sub); }
+  .excel { margin-top: 40px; border-left: 6px solid var(--orange); background: var(--card); padding: 22px 24px; }
+  .excel h3 { font-size: 18px; color: var(--navy); }
+  .excel p { margin-top: 8px; max-width: 46em; }
 
-  /* Contact */
-  .contact-section { background: var(--cream-warm); }
-  .contact {
-    max-width: 560px;
-    margin: 0 auto;
-    background: var(--cream);
-    padding: 44px;
-    border-radius: 2px;
-    box-shadow: 0 20px 50px -20px rgba(26, 43, 74, 0.15);
-    border-top: 4px solid var(--indigo-deep);
-  }
-  .contact label {
-    display: block;
-    font-family: "Shippori Mincho", serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--indigo-deep);
-    margin-bottom: 8px;
-    margin-top: 18px;
-    letter-spacing: 0.1em;
-  }
-  .contact input, .contact textarea {
-    width: 100%;
-    border: 1px solid var(--border);
-    background: var(--cream-warm);
-    border-radius: 2px;
-    padding: 14px 16px;
-    font-size: 14px;
-    font-family: "Klee One", sans-serif;
-    color: var(--ink);
-  }
-  .contact input:focus, .contact textarea:focus {
-    border-color: var(--indigo-deep);
-    outline: none;
-    background: var(--cream);
-  }
-  .contact textarea { min-height: 130px; resize: vertical; }
-  .contact button {
-    width: 100%;
-    margin-top: 24px;
-    background: var(--indigo-deep);
-    color: var(--cream);
-    border: none;
-    padding: 16px;
-    border-radius: 2px;
-    font-family: "Shippori Mincho", serif;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 15px;
-    letter-spacing: 0.18em;
-    transition: background 0.2s;
-  }
-  .contact button:hover { background: var(--indigo); }
+  /* 質問 */
+  .faq { background: var(--card); }
+  .faq dl { margin-top: 24px; border-top: 1px solid var(--line); }
+  .faq div.qa { display: grid; grid-template-columns: minmax(0, 20em) minmax(0, 1fr); gap: 8px 40px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .faq dt { font-weight: 700; color: var(--navy); }
+  .more { margin-top: 24px; }
 
-  /* Final CTA */
-  .cta-final {
-    background: var(--indigo-deep);
-    color: var(--cream);
-    text-align: center;
-    padding: 110px 24px;
-    position: relative;
-    overflow: hidden;
+  /* 問い合わせ */
+  .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px 56px; }
+  .contact h2 { grid-column: 1; }
+  .contact .aside p { margin-top: 14px; }
+  form { display: grid; gap: 6px; }
+  form label { font-weight: 700; font-size: 15px; margin-top: 12px; }
+  form label small { font-weight: 400; color: var(--sub); }
+  form input, form textarea {
+    width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #8796A9; border-radius: 8px; background: #fff; color: var(--text);
   }
-  .cta-final::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at top right, rgba(178, 63, 56, 0.18) 0%, transparent 50%),
-      radial-gradient(ellipse at bottom left, rgba(220, 201, 160, 0.10) 0%, transparent 50%);
-  }
-  /* CTA 図面方眼 */
-  .cta-final::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(244, 237, 220, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(244, 237, 220, 0.04) 1px, transparent 1px);
-    background-size: 32px 32px;
-    pointer-events: none;
-  }
-  .cta-final > * { position: relative; z-index: 1; }
-  .cta-final h2 {
-    color: var(--cream);
-    margin-bottom: 18px;
-  }
-  .cta-final p {
-    font-family: "Klee One", sans-serif;
-    color: rgba(244, 237, 220, 0.82);
-    margin: 0 auto 36px;
-    font-size: 15px;
-    line-height: 2;
-    max-width: 580px;
-  }
-  .cta-final .btn-primary {
-    background: var(--alizarin);
-    color: var(--cream);
-    box-shadow: 0 10px 30px rgba(178, 63, 56, 0.35);
-  }
-  .cta-final .btn-primary:hover { background: var(--alizarin-dark); }
+  form textarea { min-height: 140px; resize: vertical; }
+  form button { justify-self: start; margin-top: 18px; min-height: 52px; padding: 10px 32px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  form button:hover { background: var(--navy-deep); }
 
-  /* Footer */
-  footer {
-    background: var(--indigo-deep);
-    color: rgba(244, 237, 220, 0.6);
-    text-align: center;
-    padding: 36px 24px;
-    font-size: 12.5px;
-    border-top: 1px solid rgba(244, 237, 220, 0.08);
+  .last { background: var(--navy); color: #fff; padding-block: 64px; }
+  .last h2 { font-size: clamp(24px, 4vw, 38px); line-height: 1.45; text-wrap: balance; }
+  .foot { background: var(--navy-deep); color: #C6D3E2; font-size: 14px; padding-block: 28px; }
+  .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .foot a { color: #fff; }
+
+  @media (max-width: 860px) {
+    .step { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 44px; }
+    .when { justify-self: start; min-width: 6em; }
+    .step figure { max-width: 280px; }
+    .faq div.qa, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
   }
-  footer a { color: rgba(244, 237, 220, 0.85); margin: 0 12px; }
-  footer .footer-mark {
-    color: var(--cream);
-    font-family: "Shippori Mincho", serif;
-    font-size: 14px;
-    letter-spacing: 0.4em;
-    margin-bottom: 14px;
+  @media (max-width: 620px) {
+    .top nav a:not(:last-child) { display: none; }
+    .hero { padding-top: 36px; }
+    .stores { display: grid; }
+    .sheet { margin-top: 36px; margin-inline: -8px; padding: 16px 12px 20px; }
+    .all { margin-left: 0; flex: 1 1 100%; }
+    .brushes label { flex: 1; }
+    .brushes label span { width: 100%; }
+    .grid thead th { font-size: 14px; }
+    .grid th[scope="row"] { font-size: 14px; }
+    .price thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .price, .price tbody, .price tr, .price td, .price th { display: block; width: 100%; }
+    .price tbody th { background: var(--ground); font-weight: 700; color: var(--navy); width: 100%; padding: 10px 14px; border-bottom: 0; }
+    .price td { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 12px; align-items: baseline; border-bottom: 0; padding: 12px 14px; }
+    .price tr:last-child td:last-child { border-bottom: 1px solid var(--line); }
+    .price td::before { content: attr(data-plan); font-size: 14px; color: var(--sub); }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
-<!-- 古紙ノイズ filter -->
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <defs>
-    <filter id="paperNoise" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" stitchTiles="stitch"/>
-      <feColorMatrix values="0 0 0 0 0.16
-                             0 0 0 0 0.13
-                             0 0 0 0 0.09
-                             0 0 0 1 0"/>
-    </filter>
-  </defs>
-</svg>
-
-<!-- 装飾シンボル: 建築モチーフ -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <!-- 釘（nail）-->
-    <symbol id="nail" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="4" r="3" fill="currentColor" stroke="none"/>
-        <line x1="12" y1="7" x2="12" y2="20"/>
-        <line x1="12" y1="20" x2="9" y2="22"/>
-        <line x1="12" y1="20" x2="15" y2="22"/>
-      </g>
-    </symbol>
-
-    <!-- 差し金（カーペンタースクエア）-->
-    <symbol id="square-tool" viewBox="0 0 64 64">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 14 L 50 14 L 50 22 L 22 22 L 22 50 L 14 50 Z"/>
-        <line x1="26" y1="14" x2="26" y2="22" stroke-width="1"/>
-        <line x1="30" y1="14" x2="30" y2="22" stroke-width="1"/>
-        <line x1="34" y1="14" x2="34" y2="22" stroke-width="1"/>
-        <line x1="38" y1="14" x2="38" y2="22" stroke-width="1"/>
-        <line x1="42" y1="14" x2="42" y2="22" stroke-width="1"/>
-        <line x1="46" y1="14" x2="46" y2="22" stroke-width="1"/>
-        <line x1="14" y1="26" x2="22" y2="26" stroke-width="1"/>
-        <line x1="14" y1="30" x2="22" y2="30" stroke-width="1"/>
-        <line x1="14" y1="34" x2="22" y2="34" stroke-width="1"/>
-        <line x1="14" y1="38" x2="22" y2="38" stroke-width="1"/>
-        <line x1="14" y1="42" x2="22" y2="42" stroke-width="1"/>
-        <line x1="14" y1="46" x2="22" y2="46" stroke-width="1"/>
-      </g>
-    </symbol>
-
-    <!-- 製図コンパス -->
-    <symbol id="compass" viewBox="0 0 64 64">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="32" cy="14" r="3" fill="currentColor" stroke="none"/>
-        <line x1="32" y1="14" x2="18" y2="52"/>
-        <line x1="32" y1="14" x2="46" y2="52"/>
-        <line x1="18" y1="52" x2="14" y2="56"/>
-        <line x1="46" y1="52" x2="50" y2="56"/>
-      </g>
-    </symbol>
-
-    <!-- 紙の手帳ページ -->
-    <symbol id="notebook" viewBox="0 0 64 64">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="14" y="10" width="36" height="46" rx="2"/>
-        <line x1="20" y1="22" x2="44" y2="22" stroke-width="1.2"/>
-        <line x1="20" y1="30" x2="44" y2="30" stroke-width="1.2"/>
-        <line x1="20" y1="38" x2="44" y2="38" stroke-width="1.2"/>
-        <line x1="20" y1="46" x2="38" y2="46" stroke-width="1.2"/>
-        <line x1="18" y1="14" x2="18" y2="52" stroke-width="1" opacity="0.5"/>
-      </g>
-    </symbol>
-
-    <!-- カレンダー -->
-    <symbol id="calendar" viewBox="0 0 64 64">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="10" y="14" width="44" height="40" rx="2"/>
-        <line x1="10" y1="24" x2="54" y2="24"/>
-        <line x1="20" y1="10" x2="20" y2="18"/>
-        <line x1="44" y1="10" x2="44" y2="18"/>
-        <circle cx="20" cy="34" r="2" fill="currentColor" stroke="none"/>
-        <circle cx="32" cy="34" r="2" fill="currentColor" stroke="none"/>
-        <circle cx="44" cy="34" r="2" fill="currentColor" stroke="none"/>
-        <circle cx="20" cy="44" r="2" fill="currentColor" stroke="none"/>
-        <circle cx="32" cy="44" r="2" fill="currentColor" stroke="none"/>
-      </g>
-    </symbol>
-
-    <!-- 書類 -->
-    <symbol id="document" viewBox="0 0 64 64">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 8 L 40 8 L 50 18 L 50 56 L 16 56 Z"/>
-        <path d="M40 8 L 40 18 L 50 18"/>
-        <line x1="22" y1="28" x2="44" y2="28" stroke-width="1.5"/>
-        <line x1="22" y1="34" x2="44" y2="34" stroke-width="1.5"/>
-        <line x1="22" y1="40" x2="44" y2="40" stroke-width="1.5"/>
-        <line x1="22" y1="46" x2="36" y2="46" stroke-width="1.5"/>
-      </g>
-    </symbol>
-
-    <!-- スマホ -->
-    <symbol id="phone" viewBox="0 0 64 64">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="18" y="6" width="28" height="52" rx="4"/>
-        <line x1="28" y1="11" x2="36" y2="11" stroke-width="1.5"/>
-        <circle cx="32" cy="52" r="2" fill="currentColor" stroke="none"/>
-      </g>
-    </symbol>
-
-    <!-- 区切り: リベット線 -->
-    <symbol id="divider-rivet" viewBox="0 0 120 20">
-      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-        <line x1="6" y1="10" x2="48" y2="10"/>
-        <line x1="72" y1="10" x2="114" y2="10"/>
-        <circle cx="60" cy="10" r="4" fill="currentColor" stroke="none"/>
-        <circle cx="60" cy="10" r="2" fill="none" stroke="rgba(244,237,220,0.5)" stroke-width="1"/>
-        <circle cx="3" cy="10" r="1.2" fill="currentColor" stroke="none"/>
-        <circle cx="117" cy="10" r="1.2" fill="currentColor" stroke="none"/>
-      </g>
-    </symbol>
-  </defs>
-</svg>
-
-<header>
-  <div class="nav">
-    <a class="brand" href="/"><img src="icon-64.png" alt="Hitorinku">Hitorinku</a>
-    <a href="#download" class="cta-mini">無料で始める</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="icon-64.png" alt="" width="32" height="32">Hitorinku</a>
+    <nav aria-label="ページの中">
+      <a href="#features">使い方</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">質問</a>
+      <a href="#contact">問い合わせ</a>
+    </nav>
   </div>
 </header>
 
-<!-- HERO -->
+<main>
 <section class="hero">
-  <svg class="nail-deco n1"><use href="#nail"/></svg>
-  <svg class="nail-deco n2"><use href="#nail"/></svg>
-  <svg class="nail-deco n3"><use href="#nail"/></svg>
-
-  <div class="hero-inner">
-    <div>
-      <div class="hero-tag">FOR THE WORKSHOP</div>
-      <h1>現場の数字、<br><span class="accent">見える化</span>。</h1>
-      <p class="lead">
-        Hitorinku（ヒトリンク）は、工務店のための出勤・人工管理アプリ。<br>
-        マトリクス入力・PDF集計・有給管理まで、<br>
-        親方の手元で、全部完結します。
-      </p>
-      <div class="cta-row">
-        <a href="https://apps.apple.com/jp/app/hitorinku/id6765793130" class="btn btn-primary" id="cta-appstore">
-          📱 App Storeで入手
-        </a>
-        <a href="#features" class="btn btn-secondary">機能を見る</a>
-      </div>
-      <p class="hero-meta"><strong>社員5名まで永久無料</strong> ・ iPhone・iPad・<a href="https://play.google.com/store/apps/details?id=com.hitorinku.app" style="text-decoration:underline">Android</a>対応 ・ クレカ登録不要</p>
+  <div class="wrap">
+    <h1>現場の出勤と人工が、親方の手元で終わる。</h1>
+    <p class="lead">Hitorinku（ヒトリンク・一人工）は、工務店のための出勤管理アプリです。社員と日付の表をタップしていくと、人工はその場で足し上がります。</p>
+    <div class="stores">
+      <a class="store" id="cta-appstore" href="https://apps.apple.com/jp/app/hitorinku/id6765793130">App Store で入手</a>
+      <a class="store" id="cta-googleplay" href="https://play.google.com/store/apps/details?id=com.hitorinku.app">Google Play で入手</a>
     </div>
+    <p class="note">社員5名まで無料。カードの登録は要りません。</p>
 
-    <div class="hero-art">
-      <div class="blueprint-plate">
-        <div class="bp-body">
-          <header class="bp-top">
-            <p class="bp-plate-no">工務帳 — VOL. I</p>
-            <div class="bp-title-row">
-              <span class="vol">第一帖</span>
-              <span class="stamp">㊞</span>
-              <span class="vol">出勤録</span>
-            </div>
-          </header>
-
-          <div class="bp-slot">
-            <img class="bp-img" src="screenshots/hitorinku_01_matrix.jpg" alt="出勤マトリクス画面">
-          </div>
-
-          <footer class="bp-bottom">
-            <div class="bp-names">
-              <p class="bp-sci">Matrix · Daily Attendance</p>
-              <p class="bp-jp">マトリクス出勤記録 — 親方の目線で</p>
-            </div>
-            <p class="bp-foot">From the Hitorinku Field Notebook</p>
-          </footer>
-        </div>
+    <div class="sheet" id="sheet">
+      <div class="sheet-head">
+        <p><strong>出勤表の見本</strong>1月21日〜27日。名前と日付は例です。今日の列をタップしてみてください。</p>
+        <div class="total"><span>合計人工</span><output id="total" aria-live="polite">16</output></div>
       </div>
+      <fieldset class="brushes">
+        <legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">入れる状態</legend>
+        <label data-s="出"><input type="radio" name="brush" value="出" checked><span>出</span></label>
+        <label data-s="半"><input type="radio" name="brush" value="半"><span>半</span></label>
+        <label data-s="有"><input type="radio" name="brush" value="有"><span>有</span></label>
+        <label data-s="休"><input type="radio" name="brush" value="休"><span>休</span></label>
+        <button type="button" class="all" id="all">今日 全員出勤</button>
+      </fieldset>
+      <table class="grid">
+        <colgroup><col class="name"><col><col><col><col><col><col><col><col class="sum"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">社員</th>
+            <th scope="col">21<small>木</small></th>
+            <th scope="col">22<small>金</small></th>
+            <th scope="col" class="off sat">23<small>土</small></th>
+            <th scope="col" class="off sun">24<small>日</small></th>
+            <th scope="col">25<small>月</small></th>
+            <th scope="col">26<small>火</small></th>
+            <th scope="col" class="today">27<small>今日</small></th>
+            <th scope="col">人工</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">大野</th><td><button type="button" data-who="大野" data-day="21" data-s="出" aria-label="大野 21日 出">出</button></td><td><button type="button" data-who="大野" data-day="22" data-s="出" aria-label="大野 22日 出">出</button></td><td class="off"><button type="button" data-who="大野" data-day="23" data-s="出" aria-label="大野 23日 出">出</button></td><td class="off"><button type="button" data-who="大野" data-day="24" data-s="休" aria-label="大野 24日 休">休</button></td><td><button type="button" data-who="大野" data-day="25" data-s="出" aria-label="大野 25日 出">出</button></td><td><button type="button" data-who="大野" data-day="26" data-s="出" aria-label="大野 26日 出">出</button></td><td class="today"><button type="button" data-who="大野" data-day="27" aria-label="大野 27日 未入力">·</button></td><td class="sum-cell">5</td></tr>
+          <tr><th scope="row">木村</th><td><button type="button" data-who="木村" data-day="21" data-s="出" aria-label="木村 21日 出">出</button></td><td><button type="button" data-who="木村" data-day="22" data-s="出" aria-label="木村 22日 出">出</button></td><td class="off"><button type="button" data-who="木村" data-day="23" data-s="休" aria-label="木村 23日 休">休</button></td><td class="off"><button type="button" data-who="木村" data-day="24" data-s="休" aria-label="木村 24日 休">休</button></td><td><button type="button" data-who="木村" data-day="25" data-s="出" aria-label="木村 25日 出">出</button></td><td><button type="button" data-who="木村" data-day="26" data-s="半" aria-label="木村 26日 半">半</button></td><td class="today"><button type="button" data-who="木村" data-day="27" aria-label="木村 27日 未入力">·</button></td><td class="sum-cell">3.5</td></tr>
+          <tr><th scope="row">森</th><td><button type="button" data-who="森" data-day="21" data-s="出" aria-label="森 21日 出">出</button></td><td><button type="button" data-who="森" data-day="22" data-s="有" aria-label="森 22日 有">有</button></td><td class="off"><button type="button" data-who="森" data-day="23" data-s="休" aria-label="森 23日 休">休</button></td><td class="off"><button type="button" data-who="森" data-day="24" data-s="休" aria-label="森 24日 休">休</button></td><td><button type="button" data-who="森" data-day="25" data-s="出" aria-label="森 25日 出">出</button></td><td><button type="button" data-who="森" data-day="26" data-s="出" aria-label="森 26日 出">出</button></td><td class="today"><button type="button" data-who="森" data-day="27" aria-label="森 27日 未入力">·</button></td><td class="sum-cell">4</td></tr>
+          <tr><th scope="row">林</th><td><button type="button" data-who="林" data-day="21" data-s="出" aria-label="林 21日 出">出</button></td><td><button type="button" data-who="林" data-day="22" data-s="出" aria-label="林 22日 出">出</button></td><td class="off"><button type="button" data-who="林" data-day="23" data-s="半" aria-label="林 23日 半">半</button></td><td class="off"><button type="button" data-who="林" data-day="24" data-s="休" aria-label="林 24日 休">休</button></td><td><button type="button" data-who="林" data-day="25" data-s="休" aria-label="林 25日 休">休</button></td><td><button type="button" data-who="林" data-day="26" data-s="出" aria-label="林 26日 出">出</button></td><td class="today"><button type="button" data-who="林" data-day="27" aria-label="林 27日 未入力">·</button></td><td class="sum-cell">3.5</td></tr>
+        </tbody>
+      </table>
+      <p class="rule">数え方はアプリと同じです。出勤 1、半日 0.5、有給 1、休み 0。</p>
     </div>
   </div>
 </section>
 
-<!-- 区切り -->
-<div class="divider">
-  <svg width="120" height="20" viewBox="0 0 120 20" style="color:var(--slate)"><use href="#divider-rivet"/></svg>
-</div>
+<section class="use" id="features">
+  <div class="wrap">
+    <div class="step">
+      <div class="when">毎日</div>
+      <div>
+        <h2>表を見て、タップで入れる</h2>
+        <p>開くと、誰が何日出ているかが社員ごとに並びます。スマホを横向きにすると、上の見本のような社員と日付の表に変わり、枠をタップして出勤や半日を入れられます。</p>
+        <ul>
+          <li>今日の全員出勤、前日のコピーをまとめて入れる</li>
+          <li>現場を選んでおくと、その現場の出勤として入る</li>
+          <li>祝日と休日は色を分けて出る</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="screenshots/shot-attend.webp" width="600" height="1304" alt="出勤の画面。社員ごとの出勤・有給・半日の数と、合計人工が並ぶ">
+        <figcaption>出勤の画面。中の名前は試し用の例です。</figcaption>
+      </figure>
+    </div>
 
-<!-- PAIN -->
-<section class="pain">
-  <div class="container">
-    <div class="section-eyebrow">第二帖</div>
-    <div class="section-vol">現場のあるある</div>
-    <h2>こんな悩み、ありませんか？</h2>
-    <p class="section-sub">小〜中規模の工務店でよく聞く、出勤管理の「困った」</p>
-    <div class="pain-grid">
-      <div class="pain-card">
-        <div class="pain-icon"><svg width="28" height="28"><use href="#document"/></svg></div>
-        <h3>月末のExcel集計に1〜2日かかる</h3>
-        <p>事務員が毎月残業。社員が増えるほど時間がかかる。</p>
+    <div class="step">
+      <div class="when">締め日</div>
+      <div>
+        <h2>集計して、PDF と CSV に出す</h2>
+        <p>締め日は1日から31日まで選べます。期間を決めると、社員別と現場別の人工が並びます。</p>
+        <ul>
+          <li>賃金台帳と出勤簿を PDF で出す</li>
+          <li>CSV で出して、会計ソフトに取り込む</li>
+          <li>休日出勤の日数も分けて数える</li>
+        </ul>
       </div>
-      <div class="pain-card">
-        <div class="pain-icon"><svg width="28" height="28"><use href="#calendar"/></svg></div>
-        <h3>有給日数の把握が曖昧</h3>
-        <p>「何日残ってる？」社員からの問い合わせに毎回計算。</p>
+      <figure>
+        <img src="screenshots/shot-summary.webp" width="600" height="1304" alt="集計の画面。期間と合計人工、PDF と CSV のボタンが並ぶ" loading="lazy">
+        <figcaption>集計の画面。</figcaption>
+      </figure>
+    </div>
+
+    <div class="step">
+      <div class="when">有給</div>
+      <div>
+        <h2>申請は社員のスマホから、承認は親方が</h2>
+        <p>社員は招待コードで参加します。Apple ID の登録は要りません。有給の申請が届いたら、アプリの中で承認できます。</p>
+        <ul>
+          <li>勤続年数に応じて有給を付ける</li>
+          <li>年5日の取得がどこまで進んだかを見る</li>
+          <li>2年の時効も合わせて管理する</li>
+        </ul>
+        <p>Hitorinku は労務管理を手伝う道具です。法律に合っているかの最終の判断は、社労士など専門家に確認してください。</p>
       </div>
-      <div class="pain-card">
-        <div class="pain-icon"><svg width="28" height="28"><use href="#notebook"/></svg></div>
-        <h3>賃金台帳PDFの作成が面倒</h3>
-        <p>Excelで作って印刷して…毎月の手作業。</p>
-      </div>
-      <div class="pain-card">
-        <div class="pain-icon"><svg width="28" height="28"><use href="#phone"/></svg></div>
-        <h3>LINE連絡で情報がバラバラ</h3>
-        <p>「今日休みます」「○日に有給」がバラバラに飛んでくる。</p>
-      </div>
+      <figure>
+        <img src="screenshots/shot-leave.webp" width="600" height="1304" alt="社員の画面。社員ごとの有給の残数、次回の付与、年5日の取得状況が並ぶ" loading="lazy">
+        <figcaption>社員の画面。有給の残りと、年5日の取得状況が並びます。</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<div class="divider">
-  <svg width="120" height="20" viewBox="0 0 120 20" style="color:var(--slate)"><use href="#divider-rivet"/></svg>
-</div>
-
-<!-- FEATURES -->
-<section class="features" id="features">
-  <div class="container">
-    <div class="section-eyebrow">第三帖</div>
-    <div class="section-vol">三つの道具立て</div>
-    <h2>Hitorinku が、解決します</h2>
-    <p class="section-sub">3つの主要機能で、月末事務が「ゼロ作業」になる</p>
-
-    <div class="feature-row">
-      <div class="feature-text">
-        <div class="feature-num">─ 壱 ─</div>
-        <h3>マトリクス出勤管理</h3>
-        <p>社員×日付のマトリクス画面で、誰が何日働いたかが一目でわかる。タップ1つで出勤入力、現場の割当もブラシで一括設定。</p>
-        <ul>
-          <li>社員ごと・現場ごとの集計を自動計算</li>
-          <li>祝日・休日も色分けで区別</li>
-          <li>前日コピー・全員出勤など一括入力</li>
-        </ul>
-      </div>
-      <div>
-        <div class="feature-img-wrap">
-          <img src="screenshots/hitorinku_01_matrix.jpg" alt="出勤マトリクス画面" loading="lazy">
-        </div>
-        <div class="feature-caption">— MATRIX —</div>
-      </div>
-    </div>
-
-    <div class="feature-row reverse">
-      <div class="feature-text">
-        <div class="feature-num">─ 弐 ─</div>
-        <h3>PDF・CSV出力で<br>月末ゼロ作業</h3>
-        <p>賃金台帳・出勤簿のPDFが1秒で完成。CSV出力で会計ソフトとも連携可能。</p>
-        <ul>
-          <li>社員別・現場別の人工集計PDF</li>
-          <li>締め日カスタム（1〜31日）対応</li>
-          <li>会社名・ロゴ入りで体裁よく出力</li>
-        </ul>
-      </div>
-      <div>
-        <div class="feature-img-wrap">
-          <img src="screenshots/hitorinku_02_summary.jpg" alt="集計・PDF出力画面" loading="lazy">
-        </div>
-        <div class="feature-caption">— EXPORT —</div>
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-text">
-        <div class="feature-num">─ 参 ─</div>
-        <h3>労基法に沿った<br>有給管理</h3>
-        <p>5日取得義務の進捗バー・自動付与・FIFO消費・時効処理。法対応もアプリにお任せ。</p>
-        <ul>
-          <li>勤続年数に応じた自動付与</li>
-          <li>有給上限・時効2年を自動管理</li>
-          <li>社員アプリから有給申請 → 経営者が承認</li>
-        </ul>
-      </div>
-      <div>
-        <div class="feature-img-wrap">
-          <img src="screenshots/hitorinku_04_invite.jpg" alt="有給申請画面" loading="lazy">
-        </div>
-        <div class="feature-caption">— LEAVE —</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider">
-  <svg width="120" height="20" viewBox="0 0 120 20" style="color:var(--slate)"><use href="#divider-rivet"/></svg>
-</div>
-
-<!-- PRICING -->
-<section class="pricing" id="pricing">
-  <div class="container">
-    <div class="section-eyebrow">第四帖</div>
-    <div class="section-vol">三つのお値段</div>
+<section class="block" id="pricing">
+  <div class="wrap">
     <h2>料金</h2>
-    <p class="section-sub">社員5名まで永久無料・有料化はいつでも</p>
-    <div class="price-grid">
-      <div class="price-card">
-        <div class="price-name">無料プラン</div>
-        <div class="price-amount">¥0</div>
-        <div class="price-period">永久無料</div>
-        <ul class="price-list">
-          <li>社員5名まで登録可能</li>
-          <li>出勤管理・現場管理</li>
-          <li>有給管理・PDF出力（透かしあり）</li>
-          <li>クラウド同期・社員アプリ連携</li>
-        </ul>
-      </div>
-      <div class="price-card recommended">
-        <div class="price-badge">推奨・年額</div>
-        <div class="price-name">年額プラン</div>
-        <div class="price-amount">¥15,000</div>
-        <div class="price-period">/年（月換算 ¥1,250）</div>
-        <ul class="price-list">
-          <li>社員 <strong>無制限</strong></li>
-          <li>PDF透かしなし</li>
-          <li>すべての機能</li>
-          <li>17%お得（月額より）</li>
-        </ul>
-      </div>
-      <div class="price-card">
-        <div class="price-name">月額プラン</div>
-        <div class="price-amount">¥1,500</div>
-        <div class="price-period">/月</div>
-        <ul class="price-list">
-          <li>社員 <strong>無制限</strong></li>
-          <li>PDF透かしなし</li>
-          <li>すべての機能</li>
-          <li>いつでも解約OK</li>
-        </ul>
-      </div>
+    <table class="price">
+      <thead><tr><td style="border:0;background:var(--ground)"></td><th scope="col">無料</th><th scope="col">年額</th><th scope="col">月額</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">料金（税込）</th><td data-plan="無料"><span class="yen">¥0</span></td><td data-plan="年額"><span class="yen">¥15,000<small> / 年</small></span></td><td data-plan="月額"><span class="yen">¥1,500<small> / 月</small></span></td></tr>
+        <tr><th scope="row">社員の数</th><td data-plan="無料">5名まで</td><td data-plan="年額">無制限</td><td data-plan="月額">無制限</td></tr>
+        <tr><th scope="row">PDF</th><td data-plan="無料">透かしが入る</td><td data-plan="年額">透かしなし</td><td data-plan="月額">透かしなし</td></tr>
+        <tr><th scope="row">出勤・現場・有給の管理、社員アプリとの連携</th><td colspan="3" data-plan="全プラン">使える</td></tr>
+      </tbody>
+    </table>
+    <div class="excel">
+      <h3>まずは Excel で試したい方へ</h3>
+      <p>出勤簿、賃金台帳、36協定届出書、有給管理台帳、現場別集計、給与明細書の Excel テンプレート6本を、まとめて ¥1,980 で BOOTH に置いています。<a href="https://upthemoon.booth.pm/items/8343451" target="_blank" rel="noopener">BOOTH で見る</a></p>
     </div>
   </div>
 </section>
 
-<!-- BOOTH 商品 -->
-<section class="booth-section">
-  <div class="container">
-    <div class="booth-card">
-      <h3>まずはExcelで試したい方へ</h3>
-      <p>
-        Hitorinkuと同じ機能を <strong>Excelテンプレ6本</strong> で再現しました。<br>
-        出勤簿・賃金台帳・36協定届出書・有給管理台帳・現場別集計・給与明細書、<br>
-        <strong>全部入りで¥1,980</strong>。アプリ導入前のテストにもどうぞ。
-      </p>
-      <a href="https://upthemoon.booth.pm/items/8343451" target="_blank" rel="noopener" class="btn btn-primary" style="background: var(--alizarin); box-shadow: 0 6px 18px rgba(178, 63, 56, 0.3);">
-        BOOTHで購入する →
-      </a>
-      <span class="price-tag">¥1,980 / ダウンロード商品</span>
-    </div>
-  </div>
-</section>
-
-<div class="divider">
-  <svg width="120" height="20" viewBox="0 0 120 20" style="color:var(--slate)"><use href="#divider-rivet"/></svg>
-</div>
-
-<!-- FAQ -->
-<section class="faq-section" id="faq">
-  <div class="container">
-    <div class="section-eyebrow">第五帖</div>
-    <div class="section-vol">よくある問い合わせ</div>
+<section class="block faq" id="faq">
+  <div class="wrap">
     <h2>よくある質問</h2>
-    <p class="section-sub">導入前に、気になるポイント</p>
-    <div class="faq">
-      <details>
-        <summary>パソコンでも使えますか？</summary>
-        <p>iPhone・iPad に加えて Android 版も配信中です。経営者の方はiPadでの利用がおすすめ（マトリクス画面が見やすい）。Web版は需要次第で開発予定。</p>
-      </details>
-      <details>
-        <summary>社員にApple IDの登録をさせる必要がありますか？</summary>
-        <p>いいえ。社員アプリは招待コードで参加するだけ（Apple ID不要・匿名認証）。社員のプライバシーも守れます。</p>
-      </details>
-      <details>
-        <summary>無料プランから有料プランに切り替えるとデータは引き継がれますか？</summary>
-        <p>はい、すべて引き継がれます。無料で十分試した上で、社員が6名を超えそうなら有料化を検討する流れがおすすめです。</p>
-      </details>
-      <details>
-        <summary>解約方法は？</summary>
-        <p>お申し込みに使ったストアで解約します。App Store で申し込んだ場合は「設定」→自分の名前→「サブスクリプション」→「Hitorinku」。Google Play で申し込んだ場合は、Play ストアのプロフィールアイコン→「お支払いと定期購入」→「定期購入」→「Hitorinku」。購入したアカウントで操作してください。アプリの中からは解約できません。</p>
-      </details>
-      <details>
-        <summary>請求書払いはできますか？</summary>
-        <p>App Store または Google Play を通じた決済のみ対応しています。請求書払い・振込払いは現状非対応です。</p>
-      </details>
-      <details>
-        <summary>データは安全ですか？</summary>
-        <p>クラウド同期データはSupabase（暗号化通信・主データベースは日本・東京）で保管。プライバシーポリシーは<a href="https://upthemoon.co.jp/privacy/hitorinku/">こちら</a>をご覧ください。</p>
-      </details>
-      <details>
-        <summary>導入サポートはありますか？</summary>
-        <p>メールサポート（support@upthemoon.co.jp）にて対応。導入前のご相談・ご質問もお気軽にどうぞ。通常2〜3営業日以内にご返信いたします。</p>
-      </details>
-      <details>
-        <summary>iPadでも快適に使えますか？</summary>
-        <p>はい、iPad対応です。マトリクス画面はiPadの大画面と特に相性がよく、社員10名以上の管理にはiPad（iPad Air以降）をおすすめします。経営者の方が事務所で使う想定なら、iPadが最適です。</p>
-      </details>
-      <details>
-        <summary>建設業以外でも使えますか？</summary>
-        <p>「人工」という用語は建設業界の慣習ですが、機能としては製造業・配送業・清掃業など、日替わり現場のある業態でもご活用いただけます。出勤×日付のマトリクス管理が必要な業種ならフィットします。</p>
-      </details>
-      <details>
-        <summary>労基署の調査時に対応できますか？</summary>
-        <p>賃金台帳・出勤簿のPDF出力に対応しているため、調査時に印刷して提示できます。ただし、本アプリは労務管理の補助ツールであり、法的な完全性は社労士・専門家によるご確認を推奨いたします。</p>
-      </details>
-      <details>
-        <summary>36協定の管理もできますか？</summary>
-        <p>月単位の労働時間集計が可能です。月45時間・年360時間を超えそうな社員の把握にお使いいただけます。36協定の届出書作成機能は現在ありませんが、需要次第で開発を検討します。</p>
-      </details>
-      <details>
-        <summary>会計ソフトとの連携は？</summary>
-        <p>CSV出力に対応しているため、freee・弥生会計・マネーフォワード等にインポート可能です。直接連携APIは現在ありませんが、CSVでの定期連携で多くの場合対応いただけます。</p>
-      </details>
-      <details>
-        <summary>解約後、データはどうなりますか？</summary>
-        <p>解約後も、有料プランの期間が終わるまでは有料の機能を使えます。期間が終わると無料プランに戻り、データはそのまま残ります。社員が5名以上いる間は新しい社員を追加できず、PDF出力には透かしが入ります。登録済みの社員の編集や出勤の入力は続けられます。アカウントの削除をご希望の場合は、設定タブの「アカウント削除」をご利用ください。</p>
-      </details>
-      <details>
-        <summary>領収書・請求書は発行できますか？</summary>
-        <p>お支払いの明細は、お申し込みに使ったストアの購入履歴か、購入時に届く確認のメールでご確認ください。App Store ではプロフィール→「アプリと購入履歴」→「購入履歴」、Google Play ではプロフィールアイコン→「お支払いと定期購入」→「予算と履歴」から見られます。</p>
-      </details>
-      <details>
-        <summary>アップデートは無料ですか？</summary>
-        <p>はい、新機能・バグ修正のアップデートはすべて無料で提供しています。ストアから自動更新されるよう設定することで、常に最新版をお使いいただけます。</p>
-      </details>
-      <details>
-        <summary>個人事業主・1人親方でも使えますか？</summary>
-        <p>もちろん使えます。1人で社員管理機能をお使いになる場合は、自分自身を社員として登録する形になります。出勤記録・PDF出力機能は1人親方の業務日誌としてもご活用いただけます。無料プランで全機能お試しいただけます。</p>
-      </details>
-    </div>
+    <dl>
+      <div class="qa"><dt>パソコンでも使えますか？</dt><dd>iPhone・iPad・Android のアプリです。Web版はありません。事務所で使うなら、表が広く見える iPad が向いています。</dd></div>
+      <div class="qa"><dt>無料から有料に変えると、データは引き継がれますか？</dt><dd>はい、すべて引き継がれます。社員が6名を超えそうになってから切り替えても大丈夫です。</dd></div>
+      <div class="qa"><dt>解約はどうしますか？</dt><dd>お申し込みに使ったストアで解約します。App Store は「設定」→自分の名前→「サブスクリプション」→「Hitorinku」。Google Play は Play ストアのプロフィールアイコン→「お支払いと定期購入」→「定期購入」→「Hitorinku」。アプリの中からは解約できません。</dd></div>
+      <div class="qa"><dt>解約したあと、データはどうなりますか？</dt><dd>有料の期間が終わると無料プランに戻り、データはそのまま残ります。社員が5名以上いる間は新しい社員を追加できず、PDF には透かしが入ります。登録済みの社員の編集や出勤の入力は続けられます。</dd></div>
+      <div class="qa"><dt>データはどこに保存されますか？</dt><dd>まず端末の中に保存されます。「端末間同期」を有効にすると、クラウド（Supabase・主データベースは東京）にも保存され、ほかの端末と同じデータを使えます。くわしくは<a href="https://upthemoon.co.jp/privacy/hitorinku/">プライバシーポリシー</a>をご覧ください。</dd></div>
+    </dl>
+    <p class="more"><a href="/support.html">ほかの質問とサポート</a></p>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <div class="container">
-    <div class="section-eyebrow">第六帖</div>
-    <div class="section-vol">取次帖</div>
-    <h2>お問い合わせ</h2>
-    <p class="section-sub">導入前のご相談、ご質問など、お気軽にどうぞ</p>
-    <form class="contact" action="https://formspree.io/f/xwvywkpw" method="POST">
+<section class="block contact" id="contact">
+  <div class="wrap">
+    <div class="aside">
+      <h2>お問い合わせ</h2>
+      <p>導入前の相談も受け付けています。通常2〜3営業日以内に返信します。</p>
+      <p><a href="mailto:support@upthemoon.co.jp?subject=%E3%80%90%E3%83%92%E3%83%88%E3%83%AA%E3%83%B3%E3%82%AF%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">support@upthemoon.co.jp</a></p>
+    </div>
+    <form class="contact-form" action="https://formspree.io/f/xwvywkpw" method="POST">
       <!-- Formspree の宛先は 4 サイトで共有しているため、件名でサービスを判別できるようにする。 -->
       <input type="hidden" name="_subject" value="【ヒトリンク】LP からのお問い合わせ">
-      <label for="name">お名前 / 会社名 <span style="color:var(--alizarin)">*</span></label>
-      <input type="text" name="name" id="name" required>
-
-      <label for="email">メールアドレス <span style="color:var(--alizarin)">*</span></label>
-      <input type="email" name="email" id="email" required>
-
-      <label for="company-size">社員数（おおよそ）</label>
+      <label for="name">お名前 / 会社名 <small>（必須）</small></label>
+      <input type="text" name="name" id="name" autocomplete="organization" required>
+      <label for="email">メールアドレス <small>（必須）</small></label>
+      <input type="email" name="email" id="email" autocomplete="email" required>
+      <label for="company-size">社員数 <small>（おおよそ）</small></label>
       <input type="text" name="company-size" id="company-size" placeholder="例: 12名">
-
-      <label for="message">お問い合わせ内容</label>
-      <textarea name="message" id="message" placeholder="導入前のご質問・ご相談など"></textarea>
-
+      <label for="message">内容</label>
+      <textarea name="message" id="message"></textarea>
       <button type="submit">送信する</button>
     </form>
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section class="cta-final" id="download">
-  <div class="container">
-    <h2>現場の数字を、<br>もっと身近に。</h2>
-    <p>クレカ登録不要・社員5名まで永久無料<br>3分で導入完了</p>
-    <a href="https://apps.apple.com/jp/app/hitorinku/id6765793130" class="btn btn-primary" id="cta-appstore-bottom">
-      📱 App Storeで入手する
-    </a>
+<section class="last" id="download">
+  <div class="wrap">
+    <h2>今日の出勤から、入れてみてください。</h2>
+    <div class="stores">
+      <a class="store" id="cta-appstore-bottom" href="https://apps.apple.com/jp/app/hitorinku/id6765793130">App Store で入手</a>
+      <a class="store" id="cta-googleplay-bottom" href="https://play.google.com/store/apps/details?id=com.hitorinku.app">Google Play で入手</a>
+    </div>
+    <p class="note">社員5名まで無料。カードの登録は要りません。</p>
   </div>
 </section>
+</main>
 
-<footer>
-  <div class="footer-mark">❋  Hitorinku  ❋</div>
-  <div>
+<footer class="foot">
+  <div class="wrap">
     <a href="https://upthemoon.co.jp/privacy/hitorinku/">プライバシーポリシー</a>
     <a href="/support.html">サポート</a>
     <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a>
-  </div>
-  <div style="margin-top: 16px;">
-    © 2026 Up the Moon LLC. Hitorinku is a product of Up the Moon LLC.
+    <span>© 2026 Up the Moon LLC</span>
   </div>
 </footer>
 
 <script>
-  document.querySelectorAll('a[id^="cta-"]').forEach(el => {
-    el.addEventListener('click', () => {
+(function () {
+  var value = { '出': 1, '半': 0.5, '有': 1, '休': 0 };
+  var sheet = document.getElementById('sheet');
+  var total = document.getElementById('total');
+  function set(button, status) {
+    button.dataset.s = status;
+    button.textContent = status;
+    button.setAttribute('aria-label', button.dataset.who + ' ' + button.dataset.day + '日 ' + status);
+  }
+  function count() {
+    var all = 0;
+    sheet.querySelectorAll('tbody tr').forEach(function (row) {
+      var sum = 0;
+      row.querySelectorAll('button').forEach(function (b) { sum += value[b.dataset.s] || 0; });
+      row.querySelector('.sum-cell').textContent = sum;
+      all += sum;
+    });
+    total.textContent = all;
+  }
+  sheet.querySelector('tbody').addEventListener('click', function (e) {
+    var button = e.target.closest('button');
+    if (!button) return;
+    set(button, sheet.querySelector('input[name="brush"]:checked').value);
+    count();
+  });
+  document.getElementById('all').addEventListener('click', function () {
+    sheet.querySelectorAll('td.today button').forEach(function (b) { set(b, '出'); });
+    count();
+  });
+  document.querySelectorAll('a[id^="cta-"]').forEach(function (el) {
+    el.addEventListener('click', function () {
       if (typeof gtag === 'function') {
-        gtag('event', 'click_appstore', { 'cta_location': el.id });
+        gtag('event', el.id.indexOf('googleplay') > 0 ? 'click_googleplay' : 'click_appstore', { cta_location: el.id });
       }
     });
   });
+})();
 </script>
-
 </body>
 </html>
