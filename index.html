@@ -250,15 +250,15 @@
 
     <div class="sheet" id="sheet">
       <div class="sheet-head">
-        <p><strong>出勤表の見本</strong>1月21日〜27日。名前と日付は例です。今日の列をタップしてみてください。</p>
-        <div class="total"><span>合計人工</span><output id="total" aria-live="polite">16</output></div>
+        <p><strong>出勤表の見本</strong>1月21日〜27日。名前と日付は例で、実際のアプリとは一部の操作が異なります。今日の列をタップしてみてください。</p>
+        <div class="total"><span id="total-label">合計人工</span><output id="total" aria-labelledby="total-label total" aria-live="polite">16</output></div>
       </div>
       <fieldset class="brushes">
         <legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">入れる状態</legend>
-        <label data-s="出"><input type="radio" name="brush" value="出" checked><span>出</span></label>
-        <label data-s="半"><input type="radio" name="brush" value="半"><span>半</span></label>
-        <label data-s="有"><input type="radio" name="brush" value="有"><span>有</span></label>
-        <label data-s="休"><input type="radio" name="brush" value="休"><span>休</span></label>
+        <label data-s="出"><input type="radio" name="brush" value="出" aria-label="出勤" checked><span>出</span></label>
+        <label data-s="半"><input type="radio" name="brush" value="半" aria-label="半日"><span>半</span></label>
+        <label data-s="有"><input type="radio" name="brush" value="有" aria-label="有給"><span>有</span></label>
+        <label data-s="休"><input type="radio" name="brush" value="休" aria-label="休み"><span>休</span></label>
         <button type="button" class="all" id="all">今日 全員出勤</button>
       </fieldset>
       <table class="grid">
@@ -277,10 +277,10 @@
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">大野</th><td><button type="button" data-who="大野" data-day="21" data-s="出" aria-label="大野 21日 出">出</button></td><td><button type="button" data-who="大野" data-day="22" data-s="出" aria-label="大野 22日 出">出</button></td><td class="off"><button type="button" data-who="大野" data-day="23" data-s="出" aria-label="大野 23日 出">出</button></td><td class="off"><button type="button" data-who="大野" data-day="24" data-s="休" aria-label="大野 24日 休">休</button></td><td><button type="button" data-who="大野" data-day="25" data-s="出" aria-label="大野 25日 出">出</button></td><td><button type="button" data-who="大野" data-day="26" data-s="出" aria-label="大野 26日 出">出</button></td><td class="today"><button type="button" data-who="大野" data-day="27" aria-label="大野 27日 未入力">·</button></td><td class="sum-cell">5</td></tr>
-          <tr><th scope="row">木村</th><td><button type="button" data-who="木村" data-day="21" data-s="出" aria-label="木村 21日 出">出</button></td><td><button type="button" data-who="木村" data-day="22" data-s="出" aria-label="木村 22日 出">出</button></td><td class="off"><button type="button" data-who="木村" data-day="23" data-s="休" aria-label="木村 23日 休">休</button></td><td class="off"><button type="button" data-who="木村" data-day="24" data-s="休" aria-label="木村 24日 休">休</button></td><td><button type="button" data-who="木村" data-day="25" data-s="出" aria-label="木村 25日 出">出</button></td><td><button type="button" data-who="木村" data-day="26" data-s="半" aria-label="木村 26日 半">半</button></td><td class="today"><button type="button" data-who="木村" data-day="27" aria-label="木村 27日 未入力">·</button></td><td class="sum-cell">3.5</td></tr>
-          <tr><th scope="row">森</th><td><button type="button" data-who="森" data-day="21" data-s="出" aria-label="森 21日 出">出</button></td><td><button type="button" data-who="森" data-day="22" data-s="有" aria-label="森 22日 有">有</button></td><td class="off"><button type="button" data-who="森" data-day="23" data-s="休" aria-label="森 23日 休">休</button></td><td class="off"><button type="button" data-who="森" data-day="24" data-s="休" aria-label="森 24日 休">休</button></td><td><button type="button" data-who="森" data-day="25" data-s="出" aria-label="森 25日 出">出</button></td><td><button type="button" data-who="森" data-day="26" data-s="出" aria-label="森 26日 出">出</button></td><td class="today"><button type="button" data-who="森" data-day="27" aria-label="森 27日 未入力">·</button></td><td class="sum-cell">4</td></tr>
-          <tr><th scope="row">林</th><td><button type="button" data-who="林" data-day="21" data-s="出" aria-label="林 21日 出">出</button></td><td><button type="button" data-who="林" data-day="22" data-s="出" aria-label="林 22日 出">出</button></td><td class="off"><button type="button" data-who="林" data-day="23" data-s="半" aria-label="林 23日 半">半</button></td><td class="off"><button type="button" data-who="林" data-day="24" data-s="休" aria-label="林 24日 休">休</button></td><td><button type="button" data-who="林" data-day="25" data-s="休" aria-label="林 25日 休">休</button></td><td><button type="button" data-who="林" data-day="26" data-s="出" aria-label="林 26日 出">出</button></td><td class="today"><button type="button" data-who="林" data-day="27" aria-label="林 27日 未入力">·</button></td><td class="sum-cell">3.5</td></tr>
+          <tr><th scope="row">大野</th><td><button type="button" data-who="大野" data-day="21" data-s="出" aria-label="大野 21日 出勤">出</button></td><td><button type="button" data-who="大野" data-day="22" data-s="出" aria-label="大野 22日 出勤">出</button></td><td class="off"><button type="button" data-who="大野" data-day="23" data-s="出" aria-label="大野 23日 出勤">出</button></td><td class="off"><button type="button" data-who="大野" data-day="24" data-s="休" aria-label="大野 24日 休み">休</button></td><td><button type="button" data-who="大野" data-day="25" data-s="出" aria-label="大野 25日 出勤">出</button></td><td><button type="button" data-who="大野" data-day="26" data-s="出" aria-label="大野 26日 出勤">出</button></td><td class="today"><button type="button" data-who="大野" data-day="27" aria-label="大野 27日 未入力">·</button></td><td class="sum-cell">5</td></tr>
+          <tr><th scope="row">木村</th><td><button type="button" data-who="木村" data-day="21" data-s="出" aria-label="木村 21日 出勤">出</button></td><td><button type="button" data-who="木村" data-day="22" data-s="出" aria-label="木村 22日 出勤">出</button></td><td class="off"><button type="button" data-who="木村" data-day="23" data-s="休" aria-label="木村 23日 休み">休</button></td><td class="off"><button type="button" data-who="木村" data-day="24" data-s="休" aria-label="木村 24日 休み">休</button></td><td><button type="button" data-who="木村" data-day="25" data-s="出" aria-label="木村 25日 出勤">出</button></td><td><button type="button" data-who="木村" data-day="26" data-s="半" aria-label="木村 26日 半日">半</button></td><td class="today"><button type="button" data-who="木村" data-day="27" aria-label="木村 27日 未入力">·</button></td><td class="sum-cell">3.5</td></tr>
+          <tr><th scope="row">森</th><td><button type="button" data-who="森" data-day="21" data-s="出" aria-label="森 21日 出勤">出</button></td><td><button type="button" data-who="森" data-day="22" data-s="有" aria-label="森 22日 有給">有</button></td><td class="off"><button type="button" data-who="森" data-day="23" data-s="休" aria-label="森 23日 休み">休</button></td><td class="off"><button type="button" data-who="森" data-day="24" data-s="休" aria-label="森 24日 休み">休</button></td><td><button type="button" data-who="森" data-day="25" data-s="出" aria-label="森 25日 出勤">出</button></td><td><button type="button" data-who="森" data-day="26" data-s="出" aria-label="森 26日 出勤">出</button></td><td class="today"><button type="button" data-who="森" data-day="27" aria-label="森 27日 未入力">·</button></td><td class="sum-cell">4</td></tr>
+          <tr><th scope="row">林</th><td><button type="button" data-who="林" data-day="21" data-s="出" aria-label="林 21日 出勤">出</button></td><td><button type="button" data-who="林" data-day="22" data-s="出" aria-label="林 22日 出勤">出</button></td><td class="off"><button type="button" data-who="林" data-day="23" data-s="半" aria-label="林 23日 半日">半</button></td><td class="off"><button type="button" data-who="林" data-day="24" data-s="休" aria-label="林 24日 休み">休</button></td><td><button type="button" data-who="林" data-day="25" data-s="休" aria-label="林 25日 休み">休</button></td><td><button type="button" data-who="林" data-day="26" data-s="出" aria-label="林 26日 出勤">出</button></td><td class="today"><button type="button" data-who="林" data-day="27" aria-label="林 27日 未入力">·</button></td><td class="sum-cell">3.5</td></tr>
         </tbody>
       </table>
       <p class="rule">数え方はアプリと同じです。出勤 1、半日 0.5、有給 1、休み 0。</p>
@@ -328,7 +328,7 @@
       <div class="when">有給</div>
       <div>
         <h2>申請は社員のスマホから、承認は親方が</h2>
-        <p>社員は招待コードで参加します。Apple ID の登録は要りません。有給の申請が届いたら、アプリの中で承認できます。</p>
+        <p>経営者がサインインして招待コードを発行し、社員はそのコードで参加します。社員に Apple ID の登録は要りません。有給の申請が届いたら、アプリの中で承認できます。</p>
         <ul>
           <li>勤続年数に応じて有給を付ける</li>
           <li>年5日の取得がどこまで進んだかを見る</li>
@@ -356,6 +356,7 @@
         <tr><th scope="row">出勤・現場・有給の管理、社員アプリとの連携</th><td colspan="3" data-plan="全プラン">使える</td></tr>
       </tbody>
     </table>
+    <p style="margin-top:14px;font-size:14px">有料プランは自動更新のサブスクリプションです。申し込みと更新の金額は、各ストアの購入画面でご確認ください。</p>
     <div class="excel">
       <h3>まずは Excel で試したい方へ</h3>
       <p>出勤簿、賃金台帳、36協定届出書、有給管理台帳、現場別集計、給与明細書の Excel テンプレート6本を、まとめて ¥1,980 で BOOTH に置いています。<a href="https://upthemoon.booth.pm/items/8343451" target="_blank" rel="noopener">BOOTH で見る</a></p>
@@ -367,11 +368,11 @@
   <div class="wrap">
     <h2>よくある質問</h2>
     <dl>
-      <div class="qa"><dt>パソコンでも使えますか？</dt><dd>iPhone・iPad・Android のアプリです。Web版はありません。事務所で使うなら、表が広く見える iPad が向いています。</dd></div>
+      <div class="qa"><dt>パソコンでも使えますか？</dt><dd>iPhone・iPad・Android のアプリです。パソコン専用のアプリと Web版はありません。事務所で使うなら、表が広く見える iPad が向いています。</dd></div>
       <div class="qa"><dt>無料から有料に変えると、データは引き継がれますか？</dt><dd>はい、すべて引き継がれます。社員が6名を超えそうになってから切り替えても大丈夫です。</dd></div>
-      <div class="qa"><dt>解約はどうしますか？</dt><dd>お申し込みに使ったストアで解約します。App Store は「設定」→自分の名前→「サブスクリプション」→「Hitorinku」。Google Play は Play ストアのプロフィールアイコン→「お支払いと定期購入」→「定期購入」→「Hitorinku」。アプリの中からは解約できません。</dd></div>
+      <div class="qa"><dt>解約はどうしますか？</dt><dd>お申し込みに使ったストアで解約します。App Store は「設定」→自分の名前→「サブスクリプション」→「Hitorinku」。Google Play は Play ストアのプロフィールアイコン→「お支払いと定期購入」→「定期購入」→「Hitorinku」。有料プランをお使いの間は、アプリの「設定」にある「サブスクリプション管理」からもストアの画面を開けます。</dd></div>
       <div class="qa"><dt>解約したあと、データはどうなりますか？</dt><dd>有料の期間が終わると無料プランに戻り、データはそのまま残ります。社員が5名以上いる間は新しい社員を追加できず、PDF には透かしが入ります。登録済みの社員の編集や出勤の入力は続けられます。</dd></div>
-      <div class="qa"><dt>データはどこに保存されますか？</dt><dd>まず端末の中に保存されます。「端末間同期」を有効にすると、クラウド（Supabase・主データベースは東京）にも保存され、ほかの端末と同じデータを使えます。くわしくは<a href="https://upthemoon.co.jp/privacy/hitorinku/">プライバシーポリシー</a>をご覧ください。</dd></div>
+      <div class="qa"><dt>データはどこに保存されますか？</dt><dd>出勤と人工の記録は、まず端末の中に保存されます。「端末間同期」を有効にすると、クラウド（Supabase・主データベースは東京）にも保存され、ほかの端末と同じデータを使えます。社員のスマホと連携する場合は、経営者のサインインが必要で、招待や有給の申請のデータはクラウドで扱います。くわしくは<a href="https://upthemoon.co.jp/privacy/hitorinku/">プライバシーポリシー</a>をご覧ください。</dd></div>
     </dl>
     <p class="more"><a href="/support.html">ほかの質問とサポート</a></p>
   </div>
@@ -417,6 +418,8 @@
     <a href="https://upthemoon.co.jp/privacy/hitorinku/">プライバシーポリシー</a>
     <a href="/support.html">サポート</a>
     <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a>
+    <a href="https://upthemoon.co.jp/tokushoho.html">特定商取引法に基づく表記</a>
+    <a href="https://upthemoon.co.jp/">運営会社</a>
     <span>© 2026 Up the Moon LLC</span>
   </div>
 </footer>
@@ -424,12 +427,13 @@
 <script>
 (function () {
   var value = { '出': 1, '半': 0.5, '有': 1, '休': 0 };
+  var name = { '出': '出勤', '半': '半日', '有': '有給', '休': '休み' };
   var sheet = document.getElementById('sheet');
   var total = document.getElementById('total');
   function set(button, status) {
     button.dataset.s = status;
     button.textContent = status;
-    button.setAttribute('aria-label', button.dataset.who + ' ' + button.dataset.day + '日 ' + status);
+    button.setAttribute('aria-label', button.dataset.who + ' ' + button.dataset.day + '日 ' + name[status]);
   }
   function count() {
     var all = 0;
